@@ -18,8 +18,11 @@ const leagueGothic = League_Gothic({
 
 const title = `${SITE.name} · ${SITE.tagline}`;
 
+const vercelProductionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = process.env.SITE_URL ?? (vercelProductionHost ? `https://${vercelProductionHost}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: title,
     template: `%s · ${SITE.name}`,
